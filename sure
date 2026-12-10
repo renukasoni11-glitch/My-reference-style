@@ -1,0 +1,87 @@
+
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       version="1.0"
+       class="in-text"
+       default-locale="en-US">
+
+  <info>
+    <title>Renuka AMA Superscript Reference Style</title>
+    <id>http://www.zotero.org/styles/renuka-ama-superscript-final</id>
+    <link href="http://www.zotero.org/styles/renuka-ama-superscript-final" rel="self"/>
+    <author>
+      <name>Renuka</name>
+    </author>
+    <category citation-format="numeric"/>
+    <summary>Numbered references with superscript citations, italic journal names and DOI.</summary>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+  </info>
+
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all"
+            sort-separator=" "
+            initialize-with=""
+            delimiter=", "
+            delimiter-precedes-last="never"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="journal">
+    <text variable="container-title"
+          form="short"
+          font-style="italic"
+          suffix="."/>
+  </macro>
+
+  <macro name="doi">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix=" doi:"/>
+      </if>
+    </choose>
+  </macro>
+
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout vertical-align="sup" delimiter=",">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography hanging-indent="true">
+    <layout>
+      <text variable="citation-number" suffix=". "/>
+      <text macro="author" suffix=". "/>
+      <text variable="title"
+            text-case="sentence"
+            suffix=". "/>
+      <text macro="journal"/>
+      <text value=" "/>
+      <text macro="year"/>
+      <text value=";"/>
+      <text variable="volume"/>
+      <choose>
+        <if variable="issue">
+          <text variable="issue" prefix="(" suffix=")"/>
+        </if>
+      </choose>
+      <text value=":"/>
+      <text variable="page"/>
+      <text value="."/>
+      <text macro="doi"/>
+    </layout>
+  </bibliography>
+
+</style>
