@@ -1,0 +1,103 @@
+
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       version="1.0"
+       class="in-text"
+       default-locale="en-GB">
+
+  <info>
+    <title>Renuka Final Reference Style</title>
+    <id>http://www.zotero.org/styles/renuka-final-reference-style-v2</id>
+    <link href="http://www.zotero.org/styles/renuka-final-reference-style-v2" rel="self"/>
+    <author>
+      <name>Renuka</name>
+    </author>
+    <category citation-format="numeric"/>
+    <summary>Sequential superscript citations and custom bibliography.</summary>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+  </info>
+
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all"
+            sort-separator=" "
+            initialize-with=""
+            delimiter=", "
+            delimiter-precedes-last="never"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="journal">
+    <text variable="container-title"
+          form="short"
+          font-style="italic"/>
+  </macro>
+
+  <macro name="doi">
+    <choose>
+      <if variable="DOI">
+        <group delimiter="">
+          <text value="doi:"/>
+          <text variable="DOI"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- Superscript sequential citations -->
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout vertical-align="sup" delimiter=",">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <!-- Bibliography in order of citation -->
+  <bibliography hanging-indent="true"
+                et-al-min="99"
+                et-al-use-first="99">
+
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+
+    <layout>
+      <text variable="citation-number" suffix=". "/>
+
+      <text macro="author" suffix=". "/>
+
+      <text variable="title" suffix=". "/>
+
+      <group delimiter="">
+        <text macro="journal"/>
+        <text value=" "/>
+        <text macro="year"/>
+        <text value=";"/>
+        <text variable="volume"/>
+        <choose>
+          <if variable="issue">
+            <text variable="issue" prefix="(" suffix=")"/>
+          </if>
+        </choose>
+        <text value=":"/>
+        <text variable="page"/>
+        <text value=". "/>
+      </group>
+
+      <text macro="doi"/>
+
+    </layout>
+  </bibliography>
+
+</style>
